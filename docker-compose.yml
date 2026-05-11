@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    volumes:
+      - .:/app
+      - /tmp/.X11-unix:/tmp/.X11-unix:ro
+    environment:
+      - DISPLAY=${DISPLAY:-:0}
+    # Command to keep it running or start a bash shell
+    command: tail -f /dev/null
+
+  train:
+    build: .
+    volumes:
+      - .:/app
+    command: python train.py --timesteps 200000
+
+  evaluate:
+    build: .
+    volumes:
+      - .:/app
+      - /tmp/.X11-unix:/tmp/.X11-unix:ro
+    environment:
+      - DISPLAY=${DISPLAY:-:0}
+    command: python evaluate.py --model_path models/ppo_model.zip

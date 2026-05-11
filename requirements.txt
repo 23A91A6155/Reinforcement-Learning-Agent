@@ -1,0 +1,8 @@
+pygame
+pymunk
+stable-baselines3[extra]
+torch
+pandas
+matplotlib
+gymnasium
+imageio

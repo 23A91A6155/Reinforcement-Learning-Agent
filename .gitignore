@@ -1,0 +1,10 @@
+# Exclude generated models and logs per submission instructions
+models/
+logs/
+__pycache__/
+*.pyc
+.env
+
+# Keep media and plot as they are required artifacts
+!media/
+!reward_comparison.png
